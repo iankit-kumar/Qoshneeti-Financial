@@ -15,7 +15,7 @@ Then open http://127.0.0.1:8000
 ## Enquiry emails (EmailJS)
 
 1. Create an account at emailjs.com and connect the mailbox that should receive enquiries.
-2. Make an email template that uses `{{name}}`, `{{mobile}}`, `{{interest}}`, `{{message}}` and `{{page}}`.
+2. Make an email template that uses `{{name}}`, `{{mobile}}`, `{{email}}`, `{{interest}}`, `{{message}}` and `{{page}}`.
 3. Copy the Service ID, Template ID and Public Key into `emailjs` in `js/config.js`.
 
 Until then the form shows its thank-you message but nothing is delivered.

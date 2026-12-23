@@ -12,6 +12,7 @@
       <p class="hint">Share your details and our team will contact you.</p>
       <div class="field"><label for="${id}-name">Your name</label><input id="${id}-name" name="name" required maxlength="80" autocomplete="name"></div>
       <div class="field"><label for="${id}-mobile">Mobile number</label><input id="${id}-mobile" name="mobile" type="tel" required autocomplete="tel" pattern="[0-9+ \\-]{10,16}" title="Enter a valid mobile number"></div>
+      <div class="field"><label for="${id}-email">Email (optional)</label><input id="${id}-email" name="email" type="email" maxlength="120" autocomplete="email"></div>
       <div class="field">
         <label for="${id}-interest">I am interested in</label>
         <select id="${id}-interest" name="interest">
