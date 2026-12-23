@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><!-- remove when the site goes live -->
+  <title>Financial Calculators | Qoshneeti Financial Services</title>
+  <meta name="description" content="SIP, retirement, child education, SWP, EMI and other financial calculators.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="calculators.html">
+  <header id="site-header"></header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Financial calculators</h1>
+        <p class="lead">Put a number on your goals. Change any value and the result updates at once.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="groups" id="groups" role="group" aria-label="Calculator group"></div>
+        <div class="groups chips-sub" id="subs" role="group" aria-label="Calculator"></div>
+        <h2 id="calc-name"></h2>
+        <p class="lead" id="calc-about"></p>
+        <noscript><p class="error">Please turn on JavaScript to use the calculators.</p></noscript>
+        <div class="calc-grid">
+          <form class="card" id="calc-form" onsubmit="return false"></form>
+          <div class="result" aria-live="polite">
+            <p id="result-label"></p>
+            <p class="big" id="result-value"></p>
+            <p class="error" id="result-error"></p>
+            <dl id="result-rows"></dl>
+            <p class="hint">These results are estimates based on the values you enter. They are not a promise or guarantee of returns, and they do not include taxes or charges.</p>
+            <a class="btn" href="contact.html#enquiry">Plan this with us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/calc-math.js"></script>
+  <script src="js/calculators.js"></script>
+</body>
+</html>

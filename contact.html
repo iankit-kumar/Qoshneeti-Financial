@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><!-- remove when the site goes live -->
+  <title>Contact Us | Qoshneeti Financial Services</title>
+  <meta name="description" content="Contact Qoshneeti Financial Services in Gomti Nagar, Lucknow.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact.html">
+  <header id="site-header"></header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Contact us</h1>
+        <p class="lead">Tell us what you are planning for. The first conversation is free.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two">
+        <form class="card" id="enquiry">
+          <h2>Send an enquiry</h2>
+          <div class="field"><label for="name">Your name</label><input id="name" required autocomplete="name"></div>
+          <div class="field"><label for="mobile">Mobile number</label><input id="mobile" type="tel" required autocomplete="tel" pattern="[0-9+ \-]{10,16}" title="Enter a valid mobile number"></div>
+          <div class="field">
+            <label for="interest">I am interested in</label>
+            <select id="interest">
+              <option>Starting a SIP</option>
+              <option>Retirement planning</option>
+              <option>Child education or marriage</option>
+              <option>Tax-saving funds</option>
+              <option>Portfolio review</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="message">Message (optional)</label><textarea id="message" rows="4" maxlength="500"></textarea></div>
+          <button class="btn" type="submit">Continue on WhatsApp</button>
+          <p class="hint">Your message opens in WhatsApp for you to send. This website does not store it. Please do not share PAN, Aadhaar or bank details.</p>
+        </form>
+        <div>
+          <h2>Visit or call</h2>
+          <p><strong>Address:</strong> <span data-site="address"></span><br>
+            <strong>Phone:</strong> <span data-site="phone"></span><br>
+            <strong>Email:</strong> <span data-site="email"></span><br>
+            <strong>Hours:</strong> <span data-site="hours"></span></p>
+          <iframe class="map" title="Map of Gomti Nagar, Lucknow" loading="lazy" referrerpolicy="no-referrer"
+            src="https://www.google.com/maps?q=Gomti+Nagar,+Lucknow&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
