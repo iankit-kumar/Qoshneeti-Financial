@@ -10,9 +10,14 @@
 
   const returns = pct("rate", "Expected return", 12);
   const stepUp = pct("stepUp", "Raise the investment every year by", 0, 25);
+
+  // Life goal calculators keep their less-used fields in folding sections
+  const inSection = (section, field, short, unit = "%") => ({ ...field, section, short, unit });
+  const SECTIONS = { assumptions: "Assumptions", savings: "Existing savings and yearly step-up" };
+  const goalStepUp = inSection("savings", pct("stepUp", "Yearly step-up in investment", 0, 25), "Step-up");
   const existing = [
-    money("existing", "Money already saved for this", 0),
-    pct("existingRate", "Return on that money", 8)
+    inSection("savings", money("existing", "Money already saved for this", 0), "Saved", "money"),
+    inSection("savings", pct("existingRate", "Return on that money", 8), "Return on it")
   ];
 
   const planRows = r => [
@@ -29,7 +34,7 @@
       money("cost", "Cost today", cost),
       num("years", "Years remaining", years, 1, 50),
       pct("inflation", "Price rise (inflation)", 6, 15),
-      returns, stepUp, ...existing
+      returns, ...existing, goalStepUp
     ],
     run: v => {
       const r = M.goal(v);
@@ -42,15 +47,15 @@
       id: "retirement", group: "Life goals", name: "Retirement",
       about: "How much money you need to retire, and how much to invest for it.",
       fields: [
-        num("age", "Your age", 30, 18, 70),
-        num("retireAge", "Retirement age", 60, 30, 80),
-        num("lifeAge", "Plan until age", 85, 50, 100),
+        { ...num("age", "Your age", 30, 18, 70), third: true },
+        { ...num("retireAge", "Retirement age", 60, 30, 80), third: true },
+        { ...num("lifeAge", "Plan until age", 85, 50, 100), third: true },
         money("monthlyExpense", "Monthly expenses today", 50000, 5000000),
-        pct("preInflation", "Inflation before retirement", 6, 15),
-        pct("postInflation", "Inflation after retirement", 6, 15),
         returns,
-        pct("kittyReturn", "Return after retirement", 8, 20),
-        stepUp, ...existing
+        inSection("assumptions", pct("preInflation", "Inflation before retirement", 6, 15), "Inflation before"),
+        inSection("assumptions", pct("postInflation", "Inflation after retirement", 6, 15), "after"),
+        inSection("assumptions", pct("kittyReturn", "Return after retirement", 8, 20), "Return after"),
+        ...existing, goalStepUp
       ],
       check: v => v.retireAge <= v.age ? "Retirement age must be more than your age."
         : v.lifeAge <= v.retireAge ? "“Plan until age” must be more than retirement age." : "",
@@ -193,10 +198,26 @@
     const form = $("calc-form");
     form.textContent = "";
     const getters = {};
+    const sectioned = calc.fields.some(f => f.section);
+    form.parentElement.classList.toggle("sectioned", sectioned);
+
+    // Main fields first, then one folding section per group. Its heading shows the current values.
+    const main = sectioned ? el("div", { className: "field-grid" }) : form;
+    if (sectioned) form.append(main);
+    const sections = {};
+    const sectionFor = key => {
+      if (!sections[key]) {
+        const note = el("small");
+        const grid = el("div", { className: "field-grid" });
+        form.append(el("details", { className: "fold" }, el("summary", {}, el("span", { textContent: SECTIONS[key] }), note), grid));
+        sections[key] = { grid, note };
+      }
+      return sections[key];
+    };
 
     calc.fields.forEach(f => {
       const id = "f-" + f.id;
-      const box = el("div", { className: "field" }, el("label", { htmlFor: id, textContent: f.label }));
+      const box = el("div", { className: f.third ? "field third" : "field" }, el("label", { htmlFor: id, textContent: f.label }));
       if (f.options) {
         const select = el("select", { id }, ...f.options.map(([value, text]) => el("option", { value, textContent: text })));
         select.addEventListener("input", update);
@@ -219,7 +240,7 @@
         }
         getters[f.id] = () => read(input, f);
       }
-      form.append(box);
+      (f.section ? sectionFor(f.section).grid : main).append(box);
     });
 
     let rows;
@@ -250,6 +271,10 @@
       const items = rows ? [...rows.children].map(row => Object.fromEntries(calc.list.columns.map(([key, , min, max, whole]) =>
         [key, read(row.querySelector(`[data-key="${key}"]`), { min, max, whole })]))) : [];
       const error = calc.check ? calc.check(values) : "";
+      Object.entries(sections).forEach(([key, section]) => {
+        section.note.textContent = calc.fields.filter(f => f.section === key)
+          .map(f => `${f.short} ${f.unit === "money" ? inr(values[f.id]) : values[f.id] + "%"}`).join(" · ");
+      });
       const result = error ? null : calc.run(values, items);
       $("result-label").textContent = result ? result.label : "Please check your inputs";
       $("result-value").textContent = result ? result.value : "—";

@@ -192,6 +192,21 @@ input[type="range"] { padding: 0; margin-top: 10px; border: 0; accent-color: var
 .chips-sub { margin-bottom: 36px; }
 .chips-sub .chip[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; align-items: start; }
+/* life goal calculators: two fields a row, extra settings folded away */
+.sectioned { grid-template-columns: 1.35fr .9fr; }
+.field-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 18px; align-items: start; }
+.field-grid > .field { grid-column: span 3; min-width: 0; }
+.field-grid > .third { grid-column: span 2; }
+.fold { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--ivory); }
+.fold summary { position: relative; display: block; padding: 14px 44px 14px 18px; cursor: pointer; list-style: none; font-weight: 700; color: var(--navy); }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "+"; position: absolute; right: 18px; top: 50%; translate: 0 -50%; font-size: 1.5rem; font-weight: 400; color: var(--green); }
+.fold[open] summary::after { content: "−"; }
+.fold summary small { display: block; font-weight: 500; font-size: .84rem; color: var(--muted); }
+.fold .field-grid { padding: 6px 18px 0; }
+.sectioned .result { padding: 26px; }
+.sectioned .result dl div { padding: 8px 0; }
+
 .result { background: linear-gradient(160deg, #10304f, var(--navy-deep)); color: #fff; border-radius: var(--radius); padding: 32px; position: sticky; top: 100px; box-shadow: var(--shadow-lift); }
 .result .big { font-size: clamp(1.9rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -.02em; color: #fff; margin: 0 0 18px; overflow-wrap: anywhere; }
 #result-label { margin: 0; color: var(--gold); font-weight: 700; }
@@ -240,7 +255,7 @@ iframe.map { width: 100%; height: 320px; border: 0; border-radius: var(--radius)
   .top-contact a + a { display: none; }
 }
 @media (max-width: 860px) {
-  .hero-grid, .calc-grid, .two, .sip-panel { grid-template-columns: 1fr; }
+  .hero-grid, .calc-grid, .sectioned, .two, .sip-panel { grid-template-columns: 1fr; }
   .scenes { display: none; }
   .sip-panel { padding: 22px; gap: 24px; }
   .sip-out { padding: 20px; }
@@ -257,6 +272,7 @@ iframe.map { width: 100%; height: 320px; border: 0; border-radius: var(--radius)
   .hero { padding: 40px 0 130px; }
 }
 @media (max-width: 620px) {
+  .field-grid > .field { grid-column: 1 / -1; }
   .rates legend { width: 100%; margin: 0 0 10px; }
   .rates span { padding: 7px 22px; }
   .grid, .footer-grid { grid-template-columns: 1fr; }
@@ -268,6 +284,10 @@ iframe.map { width: 100%; height: 320px; border: 0; border-radius: var(--radius)
   .card, .result { padding: 22px; }
   .whatsapp { right: 14px; bottom: 14px; padding: 14px; }
   .whatsapp span { display: none; }
+}
+/* Short screens: a pinned result would be cut off at the bottom */
+@media (max-height: 760px) {
+  .result { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
