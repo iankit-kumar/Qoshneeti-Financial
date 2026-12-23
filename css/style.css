@@ -257,6 +257,8 @@ iframe.map { width: 100%; height: 320px; border: 0; border-radius: var(--radius)
   .hero { padding: 40px 0 130px; }
 }
 @media (max-width: 620px) {
+  .rates legend { width: 100%; margin: 0 0 10px; }
+  .rates span { padding: 7px 22px; }
   .grid, .footer-grid { grid-template-columns: 1fr; }
   .topbar .wrap { justify-content: center; text-align: center; }
   .top-contact { display: none; }
