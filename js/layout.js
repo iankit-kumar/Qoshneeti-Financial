@@ -136,4 +136,19 @@
   wa.setAttribute("aria-label", "Chat on WhatsApp");
   wa.innerHTML = `${icon("chat")}<span>WhatsApp</span>`;
   document.body.appendChild(wa);
+
+  // Sections fade up as they scroll into view
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      seen.unobserve(entry.target);
+    }), { threshold: 0.12 });
+    document.querySelectorAll("main .section .card, main .section h2, main .sip-panel").forEach(el => {
+      if (el.closest("#calc-form, #enquiry")) return;
+      el.classList.add("reveal");
+      el.style.setProperty("--delay", `${[...el.parentElement.children].indexOf(el) % 4 * 90}ms`);
+      seen.observe(el);
+    });
+  }
 })();

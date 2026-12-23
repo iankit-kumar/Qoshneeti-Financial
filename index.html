@@ -12,37 +12,79 @@
 <body data-page="index.html">
   <header id="site-header"></header>
   <main id="main">
-    <section class="hero">
+    <section class="hero" id="hero" aria-label="Goals we help you plan for">
+      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Gomti Nagar, Lucknow</p>
-          <h1>A clear plan for your money and your goals</h1>
-          <p class="lead">Retirement, your child's education, a home of your own. We help you start investing in mutual funds with a goal, a number and a plan you understand.</p>
-          <div class="actions">
-            <a class="btn" href="contact.html#enquiry">Book a free conversation</a>
-            <a class="btn btn-outline" href="calculators.html">Try our calculators</a>
+          <div class="slides">
+            <div class="slide is-active">
+              <h1 class="slide-title">Retire on <em>your own terms</em></h1>
+              <p class="lead">Work out what life after work may cost, and start building it while time is on your side.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="calculators.html#retirement">Plan my retirement</a>
+                <a class="btn btn-outline" href="contact.html#enquiry">Book a free conversation</a>
+              </div>
+            </div>
+            <div class="slide">
+              <h2 class="slide-title">Give their <em>dreams</em> a head start</h2>
+              <p class="lead">Course fees keep rising. A monthly plan started early can make the difference.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="calculators.html#education">Plan for education</a>
+                <a class="btn btn-outline" href="contact.html#enquiry">Book a free conversation</a>
+              </div>
+            </div>
+            <div class="slide">
+              <h2 class="slide-title">A home of your own, <em>one step at a time</em></h2>
+              <p class="lead">Put an amount and a date on your goal, then invest towards it with discipline.</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="calculators.html#other-goal">Plan my goal</a>
+                <a class="btn btn-outline" href="contact.html#enquiry">Book a free conversation</a>
+              </div>
+            </div>
           </div>
-          <ul class="trust">
-            <li>Free first conversation</li>
-            <li>12 planning calculators</li>
-            <li>Help with KYC and paperwork</li>
-          </ul>
+          <div class="slider-nav">
+            <div class="dots"></div>
+            <button type="button" class="pause" aria-pressed="false">Pause</button>
+          </div>
         </div>
-        <form class="card" id="mini-sip">
-          <h2>See what a SIP could become</h2>
-          <div class="field">
-            <label for="mini-amount">Monthly investment: <span id="mini-amount-out"></span></label>
-            <input type="range" id="mini-amount" min="500" max="100000" step="500" value="10000">
+        <div class="scenes" aria-hidden="true">
+            <img class="scene is-active" src="assets/hero-retirement.svg" alt="" width="520" height="520">
+            <img class="scene" src="assets/hero-education.svg" alt="" width="520" height="520">
+            <img class="scene" src="assets/hero-home.svg" alt="" width="520" height="520">
+        </div>
+      </div>
+    </section>
+
+    <section class="sip-band">
+      <div class="wrap">
+        <form class="sip-panel" id="mini-sip">
+          <div>
+            <p class="eyebrow">Quick SIP estimate</p>
+            <h2>See what a monthly habit could become</h2>
+            <div class="field">
+              <label for="mini-amount">Monthly investment: <span id="mini-amount-out"></span></label>
+              <input type="range" id="mini-amount" min="500" max="100000" step="500" value="10000">
+            </div>
+            <div class="field">
+              <label for="mini-years">For: <span id="mini-years-out"></span></label>
+              <input type="range" id="mini-years" min="1" max="40" value="15">
+            </div>
           </div>
-          <div class="field">
-            <label for="mini-years">For: <span id="mini-years-out"></span></label>
-            <input type="range" id="mini-years" min="1" max="40" value="15">
+          <div class="sip-out">
+            <p class="sip-label">Estimated value</p>
+            <p class="sip-value" id="mini-result" aria-live="polite"></p>
+            <div class="split" aria-hidden="true"><span id="mini-bar"></span></div>
+            <div class="legend" aria-hidden="true"><span>You invest</span><span>Estimated gain</span></div>
+            <p class="hint" id="mini-note"></p>
+            <a href="calculators.html#sip-growth">Change the return rate and more →</a>
           </div>
-          <p class="eyebrow">Estimated value</p>
-          <h2 id="mini-result" aria-live="polite"></h2>
-          <p class="hint" id="mini-note"></p>
-          <a href="calculators.html#sip-growth">Change the return rate and more →</a>
         </form>
+        <ul class="trust">
+          <li>Free first conversation</li>
+          <li>12 planning calculators</li>
+          <li>Help with KYC and paperwork</li>
+        </ul>
       </div>
     </section>
 
@@ -59,7 +101,7 @@
       </div>
     </section>
 
-    <section class="section soft">
+    <section class="section dark">
       <div class="wrap center">
         <p class="eyebrow">Start from your goal</p>
         <h2>What are you investing for?</h2>
@@ -72,7 +114,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section soft">
       <div class="wrap center">
         <p class="eyebrow">How we work</p>
         <h2>Four simple steps</h2>
@@ -101,5 +143,6 @@
   <script src="js/layout.js"></script>
   <script src="js/calc-math.js"></script>
   <script src="js/home.js"></script>
+  <script src="js/hero.js"></script>
 </body>
 </html>
