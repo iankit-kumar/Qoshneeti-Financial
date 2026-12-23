@@ -4,8 +4,8 @@ window.SITE = {
   shortName: "Qoshneeti",
   arn: "ARN-XXXXXX",
   tagline: "AMFI-registered Mutual Fund Distributor",
-  phone: "+91 00000 00000",
-  whatsapp: "910000000000", // country code + number, digits only
+  phone: "+91 95820 18507",
+  whatsapp: "919582018507", // country code + number, digits only
   email: "info@qoshneeti.com",
   address: "Gomti Nagar, Lucknow, Uttar Pradesh",
   hours: "Monday to Saturday, 10 AM to 6 PM",
