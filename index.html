@@ -58,26 +58,40 @@
 
     <section class="sip-band">
       <div class="wrap">
-        <form class="sip-panel" id="mini-sip">
-          <div>
+        <form class="sip-panel" id="mini-sip" onsubmit="return false">
+          <div class="sip-in">
             <p class="eyebrow">Quick SIP estimate</p>
             <h2>See what a monthly habit could become</h2>
-            <div class="field">
-              <label for="mini-amount">Monthly investment: <span id="mini-amount-out"></span></label>
-              <input type="range" id="mini-amount" min="500" max="100000" step="500" value="10000">
+            <div class="sip-field">
+              <div class="sip-row"><label for="mini-amount">Monthly investment</label><output id="mini-amount-out"></output></div>
+              <input type="range" class="gold-range" id="mini-amount" min="500" max="100000" step="500" value="10000">
+              <div class="sip-scale" aria-hidden="true"><span>₹500</span><span>₹1,00,000</span></div>
             </div>
-            <div class="field">
-              <label for="mini-years">For: <span id="mini-years-out"></span></label>
-              <input type="range" id="mini-years" min="1" max="40" value="15">
+            <div class="sip-field">
+              <div class="sip-row"><label for="mini-years">Time period</label><output id="mini-years-out"></output></div>
+              <input type="range" class="gold-range" id="mini-years" min="1" max="40" value="15">
+              <div class="sip-scale" aria-hidden="true"><span>1 year</span><span>40 years</span></div>
             </div>
+            <fieldset class="rates">
+              <legend>Assumed yearly return</legend>
+              <label><input type="radio" name="mini-rate" value="8"><span>8%</span></label>
+              <label><input type="radio" name="mini-rate" value="10"><span>10%</span></label>
+              <label><input type="radio" name="mini-rate" value="12" checked><span>12%</span></label>
+            </fieldset>
           </div>
           <div class="sip-out">
-            <p class="sip-label">Estimated value</p>
-            <p class="sip-value" id="mini-result" aria-live="polite"></p>
-            <div class="split" aria-hidden="true"><span id="mini-bar"></span></div>
-            <div class="legend" aria-hidden="true"><span>You invest</span><span>Estimated gain</span></div>
+            <div class="donut" id="mini-donut">
+              <div>
+                <p class="sip-label">Estimated value</p>
+                <p class="sip-value" id="mini-result" aria-live="polite"></p>
+              </div>
+            </div>
+            <dl class="sip-split">
+              <div><dt>You invest</dt><dd id="mini-invested"></dd></div>
+              <div><dt>Estimated gain</dt><dd id="mini-gain"></dd></div>
+            </dl>
+            <a class="btn btn-gold sip-cta" href="calculators.html">Explore all 12 calculators <span aria-hidden="true">→</span></a>
             <p class="hint" id="mini-note"></p>
-            <a href="calculators.html#sip-growth">Change the return rate and more →</a>
           </div>
         </form>
         <ul class="trust">
