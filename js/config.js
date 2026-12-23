@@ -9,6 +9,8 @@ window.SITE = {
   email: "info@example.com",
   address: "Gomti Nagar, Lucknow, Uttar Pradesh",
   hours: "Monday to Saturday, 10 AM to 6 PM",
+  // EmailJS (emailjs.com) keys. Enquiries are NOT delivered until all three are filled in.
+  emailjs: { serviceId: "", templateId: "", publicKey: "" },
   // Paste the full profile address when an account exists. Empty ones show as "coming soon".
   social: { Instagram: "", Facebook: "", LinkedIn: "", YouTube: "", X: "" }
 };

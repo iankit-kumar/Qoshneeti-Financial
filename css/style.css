@@ -244,10 +244,47 @@ iframe.map { width: 100%; height: 320px; border: 0; border-radius: var(--radius)
 .footer-contact .icon { color: var(--gold); margin-top: .22em; }
 .footer-contact span { overflow-wrap: anywhere; }
 .risk { margin: 44px 0 0; padding: 16px 20px; border-left: 3px solid var(--gold); background: rgba(255, 255, 255, .04); border-radius: 0 10px 10px 0; color: #d5dfee; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; padding: 20px 0 92px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .88rem; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; padding: 20px 0 160px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .88rem; }
 
-.whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 35; display: inline-flex; align-items: center; gap: 9px; background: #12814c; color: #fff; padding: 13px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: var(--shadow-lift); }
-.whatsapp .icon { font-size: 1.25rem; }
+/* floating buttons */
+.fab { position: fixed; right: 20px; bottom: 20px; z-index: 35; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.fab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 150px; padding: 13px 20px; border-radius: 999px; color: #fff; font-weight: 700; text-decoration: none; box-shadow: var(--shadow-lift); }
+.fab-btn .icon { font-size: 1.25rem; }
+.fab-wa { background: #12814c; }
+.fab-call { background: var(--navy); border: 1px solid var(--gold); animation: ring 3.5s ease-in-out infinite; }
+@keyframes ring { 0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0); } 80% { box-shadow: 0 0 0 9px rgba(217, 164, 65, .28); } }
+.fab-tip { display: flex; align-items: flex-start; gap: 8px; padding: 12px 10px 12px 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; box-shadow: var(--shadow-lift); visibility: hidden; opacity: 0; translate: 0 12px; transition: opacity .35s, translate .35s, visibility 0s .35s; }
+.fab-tip.show { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .35s, translate .35s; }
+.fab-tip a { text-decoration: none; color: var(--muted); line-height: 1.35; font-size: .9rem; }
+.fab-tip strong { display: block; color: var(--navy); font-size: 1rem; }
+.fab-tip button { border: 0; background: none; color: var(--muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+
+/* enquiry form, popup and thank-you message */
+.enquiry-form h2, .thanks h2 { font-size: 1.5rem; margin-bottom: .2em; }
+.enquiry-form > .hint:first-of-type { margin: 0 0 18px; }
+.enquiry-form .btn { width: 100%; }
+.enquiry-form .btn:disabled { opacity: .65; cursor: wait; }
+.enquiry-form .error:empty { display: none; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.thanks { text-align: center; padding: 36px 8px; color: var(--muted); }
+.tick { display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 2rem; font-weight: 800; }
+.popup { width: min(480px, 100% - 28px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 30px; border: 0; border-top: 4px solid var(--gold); border-radius: 22px; color: var(--ink); box-shadow: 0 40px 80px -20px rgba(5, 15, 32, .6); }
+.popup .field { margin-bottom: 12px; }
+.popup label { margin-bottom: 3px; }
+.popup input, .popup select, .popup textarea { padding: 9px 13px; }
+.popup textarea { height: 68px; resize: vertical; }
+.popup .enquiry-form > .hint:first-of-type { margin-bottom: 12px; }
+.popup::backdrop { background: rgba(5, 15, 32, .66); backdrop-filter: blur(4px); }
+.popup[open] { animation: rise .35s ease both; }
+.popup .close { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--soft); color: var(--navy); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+body:has(.popup[open]) { overflow: hidden; }
+.enquiry-band { align-items: center; text-align: left; }
+.enquiry-band .card { color: var(--ink); text-align: left; }
+.cta .enquiry-band .card p { color: var(--muted); }
+.cta .enquiry-band .card h2 { color: var(--navy); }
+.points { list-style: none; margin: 0 0 28px; padding: 0; color: #dbe5f4; }
+.points li { margin-bottom: 10px; }
+.points li::before { content: "✓"; color: var(--gold); margin-right: 10px; font-weight: 800; }
 
 @media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
@@ -282,8 +319,10 @@ iframe.map { width: 100%; height: 320px; border: 0; border-radius: var(--radius)
   .chips-sub { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
   #groups .chip { padding: 8px 13px; font-size: .92rem; }
   .card, .result { padding: 22px; }
-  .whatsapp { right: 14px; bottom: 14px; padding: 14px; }
-  .whatsapp span { display: none; }
+  .fab { right: 14px; bottom: 14px; }
+  .fab-btn { min-width: 0; padding: 14px; }
+  .fab-btn > span { display: none; }
+  .popup { padding: 24px 20px; }
 }
 /* Short screens: a pinned result would be cut off at the bottom */
 @media (max-height: 760px) {

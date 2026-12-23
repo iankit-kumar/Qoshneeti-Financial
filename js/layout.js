@@ -128,14 +128,36 @@
   // <div data-icon="chart"></div> gets an icon
   document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
 
-  const wa = document.createElement("a");
-  wa.className = "whatsapp";
-  wa.href = `https://wa.me/${S.whatsapp}`;
-  wa.target = "_blank";
-  wa.rel = "noopener";
-  wa.setAttribute("aria-label", "Chat on WhatsApp");
-  wa.innerHTML = `${icon("chat")}<span>WhatsApp</span>`;
-  document.body.appendChild(wa);
+  // Floating WhatsApp and Call buttons, with a small reminder that comes back now and then
+  const help = document.createElement("div");
+  help.className = "fab";
+  help.innerHTML = `
+    <div class="fab-tip">
+      <a href="${tel}"><strong>Get in touch</strong><span>Tap to call us</span></a>
+      <button type="button" aria-label="Close this message">×</button>
+    </div>
+    <a class="fab-btn fab-call" href="${tel}" aria-label="Call us">${icon("phone")}<span>Call us</span></a>
+    <a class="fab-btn fab-wa" href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon("chat")}<span>WhatsApp</span></a>`;
+  document.body.appendChild(help);
+
+  const tip = help.querySelector(".fab-tip");
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem("tipClosed") === "1"; } catch (e) { /* storage blocked */ }
+  const popTip = () => {
+    if (dismissed) return;
+    tip.classList.add("show");
+    setTimeout(() => {
+      // stay open while the visitor is on it
+      if (!tip.matches(":hover, :focus-within")) tip.classList.remove("show");
+      setTimeout(popTip, 20000);
+    }, 7000);
+  };
+  setTimeout(popTip, 5000);
+  tip.querySelector("button").addEventListener("click", () => {
+    dismissed = true;
+    tip.classList.remove("show");
+    try { sessionStorage.setItem("tipClosed", "1"); } catch (e) { /* storage blocked */ }
+  });
 
   // Sections fade up as they scroll into view
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
