@@ -44,7 +44,7 @@
 
   const brand = `
     <a class="brand" href="index.html">
-      <img src="assets/logo.svg" alt="" width="46" height="46">
+      <img src="assets/logo-mark.png?v=7" alt="" width="84" height="52">
       <span><strong>${S.shortName}</strong><small>Financial Services Pvt Ltd</small></span>
     </a>`;
 
